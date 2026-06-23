@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chorder | Premium Chord Builder</title>
+  <link rel="stylesheet" href="src/css/main.css">
+  <link rel="stylesheet" href="src/css/components/instruments.css">
+</head>
+
+<body>
+
+  <div class="app-container">
+
+    <header style="display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 0 1rem;">
+      <div style="flex: 1;"></div>
+      <div style="text-align: center; flex: 2;">
+        <h1 style="margin-bottom: 0;">Chorder</h1>
+        <p class="subtitle" style="margin-bottom: 0;">Piano & Guitar Voicings Explorer</p>
+      </div>
+      <div style="flex: 1; display: flex; justify-content: flex-end;">
+        <button class="btn" id="open-feedback-btn"
+          style="background: rgba(0, 240, 255, 0.1); border-color: var(--accent-cyan); color: var(--accent-cyan); font-weight: 600;">💬
+          Feedback</button>
+      </div>
+    </header>
+
+    <main id="app-grid" class="glass-panel main-content-wrapper">
+
+      <!-- Bottom Sheet Wrapper for Mobile -->
+      <div class="bottom-sheet">
+        <div class="bottom-sheet-handle"></div>
+
+        <div class="mod-key">
+          <span class="instrument-title" style="margin-right: 0.5rem;">Tonalidad:</span>
+          <div class="select-wrapper" style="min-width: 120px;">
+            <select id="key-root-select"></select>
+          </div>
+          <div class="select-wrapper" style="min-width: 150px;">
+            <select id="key-type-select">
+              <option value="major">Mayor</option>
+              <option value="minor">Menor natural</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mod-library">
+          <div class="select-wrapper" style="min-width: 250px;">
+            <select id="library-select">
+              <option value="">Librería de Progresiones...</option>
+            </select>
+          </div>
+          <button class="btn" id="load-progression-btn"
+            style="padding: 0.4rem 1rem; background: rgba(112, 0, 255, 0.2); border-color: var(--accent-violet);">Cargar</button>
+        </div>
+
+        <div class="mod-timeline">
+          <div class="timeline" id="timeline"
+            style="display: flex; gap: 1rem; overflow-x: auto; padding-bottom: 0.5rem; min-height: 100px; align-items: center;">
+          </div>
+          <button class="btn" id="add-chord-btn"
+            style="background: rgba(255,255,255,0.1); border-color: var(--border-light); color: var(--text-main); margin-top: 1rem;">+
+            Añadir Acorde</button>
+        </div>
+
+        <div class="mod-subs">
+          <button class="btn suggest-substitutions-btn" id="suggest-substitutions-btn-mobile"
+            style="background: rgba(112, 0, 255, 0.2); border-color: var(--accent-violet); color: var(--text-main); white-space: nowrap;">✨
+            Sustituciones</button>
+        </div>
+
+        <div class="mod-chord-selectors">
+          <div class="select-wrapper" style="min-width: 100px;">
+            <select id="instrument-select">
+              <option value="piano">Piano</option>
+              <option value="guitar">Guitarra</option>
+            </select>
+          </div>
+          <div class="select-wrapper" style="min-width: 80px;">
+            <select id="root-select"></select>
+          </div>
+          <div class="select-wrapper" style="min-width: 180px;">
+            <select id="type-select">
+              <optgroup label="Tríadas">
+                <option value="M">Mayor (M)</option>
+                <option value="m">Menor (m)</option>
+                <option value="dim">Disminuida (dim)</option>
+                <option value="aug">Aumentada (aug)</option>
+                <option value="sus2">Sus2</option>
+                <option value="sus4">Sus4</option>
+              </optgroup>
+              <optgroup label="Familias Mayores">
+                <option value="maj7">Mayor 7 (maj7)</option>
+                <option value="maj9">Mayor 9 (maj9)</option>
+                <option value="maj13">Mayor 13 (maj13)</option>
+              </optgroup>
+              <optgroup label="Familias Menores">
+                <option value="m7">Menor 7 (m7)</option>
+                <option value="m9">Menor 9 (m9)</option>
+                <option value="m11">Menor 11 (m11)</option>
+              </optgroup>
+              <optgroup label="Dominantes">
+                <option value="7">Dominante 7 (7)</option>
+                <option value="9">Dominante 9 (9)</option>
+                <option value="13">Dominante 13 (13)</option>
+              </optgroup>
+              <optgroup label="Alterados / Disminuidos">
+                <option value="7b9">7 bemol 9 (7b9)</option>
+                <option value="7#9">7 sostenido 9 (7#9)</option>
+                <option value="7alt">7 Alterado (7alt)</option>
+                <option value="dim7">Disminuido 7 (dim7)</option>
+                <option value="m7b5">Semidisminuido (m7b5)</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod-playback">
+        <button class="btn" id="play-progression-btn"
+          style="border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0; font-size: 1.2rem; background: var(--accent-cyan); color: #000; border: none;">▶</button>
+        <button class="btn" id="stop-progression-btn"
+          style="border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0; font-size: 1.2rem; background: #ff4444; color: #fff; border: none; display: none;">⏹</button>
+        <div class="mod-bpm">
+          <span
+            style="font-size: 0.8rem; font-weight: 800; color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 1px;"
+            id="bpm-display">120 BPM</span>
+          <input type="range" id="bpm-slider" min="40" max="240" value="120"
+            style="width: 100px; height: 4px; accent-color: var(--accent-cyan);">
+        </div>
+      </div>
+
+      <div id="chord-snapshot-area" class="instrument-area">
+        <div class="mod-chord-display">
+          <div class="chord-name" id="chord-name-display" style="margin: 0; line-height: 1;">Cmajor</div>
+          <div class="timeline-function" id="chord-function-display"
+            style="font-size: 1rem; padding: 0.2rem 0.5rem; border-radius: 4px;">I</div>
+          <button class="btn" id="play-btn"
+            style="border-radius: 50%; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; font-size: 1rem; background: var(--accent-cyan); color: #000; border: none; box-shadow: var(--accent-glow);">▶</button>
+          <div class="chord-notes" id="chord-notes-display" style="margin-top: 0; gap: 0.2rem;"></div>
+          <button class="btn" id="download-chord-btn"
+            style="border-radius: 50%; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; font-size: 1rem; background: rgba(255,255,255,0.1); color: var(--text-main); border: 1px solid var(--border-light); margin-left: 0.5rem;"
+            title="Descargar como imagen">📸</button>
+          <button class="btn suggest-substitutions-btn" id="suggest-substitutions-btn-desktop"
+            style="background: rgba(112, 0, 255, 0.2); border-color: var(--accent-violet); color: var(--text-main); white-space: nowrap;">✨
+            Sustituciones</button>
+        </div>
+
+        <div class="mod-keyboard">
+          <!-- Flotantes móviles -->
+          <div class="mobile-voicing-controls">
+            <button class="btn voicing-btn prev-voicing-btn">&lt;</button>
+            <button class="btn voicing-btn next-voicing-btn">&gt;</button>
+          </div>
+
+          <div class="instrument-section" id="piano-section">
+            <div class="instrument-header">
+              <span class="instrument-title">Piano</span>
+              <div class="voicing-controls" id="piano-controls"></div>
+            </div>
+            <div class="piano-container" id="piano-container"></div>
+          </div>
+
+          <div class="instrument-section" id="guitar-section" style="display: none;">
+            <div class="instrument-header">
+              <span class="instrument-title">Guitar</span>
+              <div class="voicing-controls" id="guitar-controls"></div>
+            </div>
+            <div class="guitar-container">
+              <div class="fretboard" id="guitar-container"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer
+      style="text-align: center; margin-top: 1.5rem; padding-bottom: 1rem; color: var(--text-muted); font-size: 0.85rem; font-weight: 300;">
+      <p>&copy; <span id="copyright-year">2026</span> Chorder. Desarrollado por: <strong
+          style="color: var(--accent-cyan); font-weight: 600;">Absa</strong></p>
+    </footer>
+
+  </div>
+
+  <div id="substitutions-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content glass-panel" style="max-width: 800px; width: 90%;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h2 style="margin: 0; font-size: 1.5rem; color: var(--text-main);">Motor de Rearmonización</h2>
+        <button id="close-subs-modal"
+          style="background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer;">✕</button>
+      </div>
+      <p class="subtitle" style="text-align: left; margin-bottom: 1.5rem;">Opciones matemáticas y funcionales para
+        reemplazar el acorde actual.</p>
+      <div id="substitutions-list"
+        style="display: flex; flex-direction: column; gap: 1rem; max-height: 60vh; overflow-y: auto;">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback Modal -->
+  <div id="feedback-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content glass-panel" style="max-width: 500px; width: 90%;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h2 style="margin: 0; font-size: 1.5rem; color: var(--text-main);">Enviar Comentarios</h2>
+        <button id="close-feedback-modal"
+          style="background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer;">✕</button>
+      </div>
+      <p class="subtitle" style="text-align: left; margin-bottom: 1.5rem;">Ayúdanos a mejorar reportando bugs o
+        sugiriendo nuevas funciones.</p>
+
+      <form id="feedback-form" action="https://formspree.io/f/meebqrqn" method="POST"
+        style="display: flex; flex-direction: column; gap: 1rem;">
+        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <label for="name" style="color: var(--text-muted); font-size: 0.9rem;">Nombre (Opcional)</label>
+          <input type="text" id="name" name="name" class="form-input" placeholder="Ej. John Doe">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <label for="email" style="color: var(--text-muted); font-size: 0.9rem;">Correo (Opcional, si quieres
+            respuesta)</label>
+          <input type="email" id="email" name="email" class="form-input" placeholder="tu@email.com">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <label for="message" style="color: var(--text-muted); font-size: 0.9rem;">Comentarios / Bugs <span
+              style="color: #ff4444">*</span></label>
+          <textarea id="message" name="message" class="form-input" rows="4" required
+            placeholder="Escribe aquí tu opinión..."></textarea>
+        </div>
+
+        <button type="submit" class="btn" id="submit-feedback-btn"
+          style="background: var(--accent-cyan); color: #000; font-size: 1rem; padding: 0.8rem; margin-top: 0.5rem;">Enviar
+          Feedback</button>
+        <p id="feedback-status"
+          style="display: none; text-align: center; margin-top: 1rem; font-weight: bold; padding: 0.5rem; border-radius: 4px;">
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script type="module" src="src/js/app.js"></script>
+</body>
+
+</html>

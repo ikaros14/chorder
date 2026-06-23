@@ -1,0 +1,46 @@
+/* src/css/variables.css */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+:root {
+  /* Colors - Premium Dark Theme */
+  --bg-main: #0a0b10;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --bg-card-hover: rgba(255, 255, 255, 0.06);
+  --border-light: rgba(255, 255, 255, 0.08);
+  
+  --text-main: #ffffff;
+  --text-muted: #8b92a5;
+  
+  /* Accents */
+  --accent-cyan: #00f0ff;
+  --accent-violet: #7000ff;
+  --accent-gradient: linear-gradient(135deg, var(--accent-cyan), var(--accent-violet));
+  --accent-glow: 0 0 20px rgba(0, 240, 255, 0.3);
+
+  /* Typography */
+  --font-family: 'Outfit', sans-serif;
+  
+  /* Instrument Colors */
+  --piano-white: #ffffff;
+  --piano-black: #15161b;
+  --fretboard-wood: #1e1b18;
+  --fret-wire: #5a6070;
+  --string-color: rgba(255, 255, 255, 0.4);
+  
+  /* Layout & Spacing */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  
+  --transition-fast: 0.2s ease;
+  --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+  background-color: var(--bg-main);
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(112, 0, 255, 0.08), transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(0, 240, 255, 0.08), transparent 25%);
+  color: var(--text-main);
+  font-family: var(--font-family);
+}
